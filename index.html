@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khamosh Esports | Tournament Hub</title>
+    <style>
+        :root { --primary: #f5576c; --secondary: #f093fb; --dark: #0d1117; --card: #161b22; }
+        body { font-family: 'Segoe UI', sans-serif; background-color: var(--dark); color: white; margin: 0; padding: 0; }
+        .header { background: linear-gradient(135deg, var(--primary), var(--secondary)); padding: 20px; text-align: center; font-weight: bold; font-size: 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        .nav { display: flex; justify-content: space-around; background: #1f242d; padding: 10px; position: sticky; top: 0; z-index: 100; }
+        .nav-btn { color: white; text-decoration: none; font-size: 14px; background: #30363d; padding: 8px 15px; border-radius: 20px; }
+        .container { padding: 15px; }
+        .match-card { background: var(--card); border: 1px solid #30363d; border-radius: 15px; margin-bottom: 20px; padding: 15px; text-align: left; }
+        .match-title { font-size: 18px; color: #f2e027; margin-bottom: 5px; }
+        .details { display: flex; justify-content: space-between; font-size: 13px; color: #8b949e; margin-bottom: 10px; }
+        .prize-pool { font-size: 20px; font-weight: bold; color: #238636; }
+        .entry-btn { background: #238636; color: white; padding: 10px; width: 100%; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        .info-page { background: #161b22; padding: 20px; border-radius: 15px; display: none; text-align: left; }
+        #home-section { display: block; }
+    </style>
+</head>
+<body>
+
+<div class="header">🏆 KHAMOSH ESPORTS</div>
+
+<div class="nav">
+    <a href="#" class="nav-btn" onclick="showTab('home')">Matches</a>
+    <a href="#" class="nav-btn" onclick="showTab('info')">Rules</a>
+    <a href="#" class="nav-btn" onclick="showTab('profile')">Profile</a>
+</div>
+
+<div class="container" id="home-section">
+    <div class="match-card">
+        <div class="match-title">Premium Squad Battle</div>
+        <div class="details"><span>Time: 08:00 PM</span> <span>Slots: 45/50</span></div>
+        <div style="margin: 10px 0;">💰 Per Kill: ₹7 | Winner: ₹200</div>
+        <div class="prize-pool">Entry: ₹50</div>
+        <button class="entry-btn" onclick="join(50, 7, 200)">JOIN MATCH</button>
+    </div>
+
+    <div class="match-card">
+        <div class="match-title">Elite Pro Match</div>
+        <div class="details"><span>Time: 09:30 PM</span> <span>Slots: 30/50</span></div>
+        <div style="margin: 10px 0;">💰 Per Kill: ₹10 | Winner: ₹500</div>
+        <div class="prize-pool">Entry: ₹100</div>
+        <button class="entry-btn" onclick="join(100, 10, 500)">JOIN MATCH</button>
+    </div>
+
+    <div class="match-card">
+        <div class="match-title">Starter Match</div>
+        <div class="details"><span>Time: 04:00 PM</span> <span>Slots: 10/50</span></div>
+        <div style="margin: 10px 0;">💰 Per Kill: ₹3 | Winner: ₹50</div>
+        <button class="entry-btn" onclick="join(10, 3, 50)">JOIN MATCH</button>
+    </div>
+
+    <div class="match-card">
+        <div class="match-title">Daily Challenge</div>
+        <div class="details"><span>Time: 06:00 PM</span> <span>Slots: 15/50</span></div>
+        <div style="margin: 10px 0;">💰 Per Kill: ₹4 | Winner: ₹100</div>
+        <button class="entry-btn" onclick="join(20, 4, 100)">JOIN MATCH</button>
+    </div>
+</div>
+
+<div class="container info-page" id="info-section">
+    <h3>📜 Match Rules & Info</h3>
+    <ul>
+        <li>Withdrawal limit: Minimum ₹100 se kam nahi ho sakta.</li>
+        <li>Match start hone se 15 minute pehle Room ID mil jayegi.</li>
+        <li>Hackers ko ban kiya jayega aur koi refund nahi milega.</li>
+        <li>Aap GPay, PhonePe ya Paytm se wallet mein paise add kar sakte hain.</li>
+    </ul>
+</div>
+
+<div class="container info-page" id="profile-section">
+    <h3>👤 My Profile</h3>
+    <div style="background: #1f242d; padding: 20px; border-radius: 10px; text-align: center;">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" width="80" style="border-radius: 50%;">
+        <p><strong>Khamosh User</strong></p>
+        <p style="font-size: 12px; color: #8b949e;">Bio: Khelo aur Jeeto!</p>
+        <hr>
+        <p>Wallet Balance: ₹0.00</p>
+    </div>
+</div>
+
+<script>
+    function showTab(tab) {
+        document.getElementById('home-section').style.display = 'none';
+        document.getElementById('info-section').style.display = 'none';
+        document.getElementById('profile-section').style.display = 'none';
+        document.getElementById(tab + '-section').style.display = 'block';
+    }
+
+    function join(entry, perkill, win) {
+        var name = prompt("Account banane ke liye apna Naam likhein:");
+        var gameid = prompt("Apni Game ID likhein:");
+        if(name && gameid) {
+            var phone = "917489963461"; // Aapka number
+            var msg = `NEW ENTRY: ${name} (ID: ${gameid}) ne ₹${entry} wala Tournament join kiya. Per Kill: ₹${perkill}, Winner Prize: ₹${win}`;
+            window.location.href = "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg);
+        }
+    }
+</script>
+
+</body>
+</html>
